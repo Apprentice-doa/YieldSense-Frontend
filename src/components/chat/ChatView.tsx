@@ -70,13 +70,8 @@ export default function ChatView({ conversationId }: ChatViewProps) {
     [conversations, activeId],
   );
 
-  // The header weather badge reflects the AI's most recent get_weather call.
-  const lastWeather = useMemo(() => {
-    for (let i = messages.length - 1; i >= 0; i -= 1) {
-      if (messages[i].weather) return messages[i].weather;
-    }
-    return null;
-  }, [messages]);
+  // The header weather badge reflects the ambient weather state.
+  const lastWeather = null;
 
   // Keep the newest message in view as the thread grows.
   useEffect(() => {
@@ -190,8 +185,8 @@ export default function ChatView({ conversationId }: ChatViewProps) {
 
         <div className="hidden sm:block">
           <WeatherBadge
-            condition={lastWeather ? conditionFromText(lastWeather.condition) : condition}
-            label={lastWeather?.condition ? String(lastWeather.condition) : advisory}
+            condition={condition}
+            label={advisory}
             size="sm"
           />
         </div>

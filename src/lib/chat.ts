@@ -46,12 +46,12 @@ export async function getConversation(conversationId: string): Promise<Conversat
   return { ...withStableId(data), messages: data.messages ?? [] };
 }
 
-export async function archiveConversation(conversationId: string): Promise<void> {
-  await api.post(`/chat/conversations/${conversationId}/archive`);
+export async function archiveConversation(numericId: number): Promise<void> {
+  await api.post(`/chat/conversations/${numericId}/archive`);
 }
 
-export async function markConversationRead(conversationId: string): Promise<void> {
-  await api.post(`/chat/conversations/${conversationId}/read`);
+export async function markConversationRead(numericId: number): Promise<void> {
+  await api.post(`/chat/conversations/${numericId}/read`);
 }
 
 /** First line of the farmer's opening message, used as a provisional title. */

@@ -46,6 +46,8 @@ export function farmerIdFromToken(token: string): number | null {
 
 export async function signup(payload: SignupRequest): Promise<FarmerOnboardingResponse> {
   const { data } = await api.post<FarmerOnboardingResponse>('/onboarding/signup', payload);
+  // Store the farmer id so the verify step can use it.
+  useAuthStore.getState().setFarmerId(data.id);
   return data;
 }
 

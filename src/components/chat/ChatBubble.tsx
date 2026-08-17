@@ -2,11 +2,10 @@
 
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, BarChart2 } from 'lucide-react';
 
 import LeafAvatar from './LeafAvatar';
 import InlineChart from './InlineChart';
-import WeatherCard from './WeatherCard';
 import FarmerAvatar from '@/components/ui/FarmerAvatar';
 import { useSwipe } from '@/hooks/useSwipe';
 import type { ChatMessage } from '@/types/api';
@@ -33,7 +32,7 @@ export default function ChatBubble({
   const reduce = useReducedMotion();
   const [showTime, setShowTime] = useState(false);
   const isFarmer = message.sender_type === 'farmer';
-  const hasAttachment = Boolean(message.chart || message.weather);
+  const hasAttachment = Boolean(message.chart || message.chartUnavailable);
 
   // Touch has no hover, so a left swipe on the bubble reveals its timestamp.
   const swipeRef = useSwipe<HTMLDivElement>({
@@ -77,8 +76,13 @@ export default function ChatBubble({
             <p className="whitespace-pre-wrap break-words">{message.content}</p>
           )}
 
-          {message.weather && <WeatherCard weather={message.weather} />}
           {message.chart && <InlineChart payload={message.chart} />}
+          {message.chartUnavailable && (
+            <p className="mt-3 flex items-center gap-1.5 rounded-lg border border-ink/10 bg-ink/5 px-3 py-2 text-[12px] text-ink-muted">
+              <BarChart2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              Chart only available on live responses
+            </p>
+          )}
         </div>
 
         <div className="mt-1 flex items-center gap-2 px-1">

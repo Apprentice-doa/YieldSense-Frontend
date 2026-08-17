@@ -75,6 +75,7 @@ export function apiErrorMessage(error: unknown, fallback = 'Something went wrong
     }
     const message = (error.response.data as { message?: unknown })?.message;
     if (typeof message === 'string') return message;
+    if (error.response.status === 500) return 'The server encountered an error. Please try again shortly.';
     if (error.response.status === 401) return 'Invalid credentials. Please try again.';
     if (error.response.status === 403) return 'Your account is not verified yet.';
   }

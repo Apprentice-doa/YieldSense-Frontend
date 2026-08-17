@@ -24,13 +24,14 @@ export default function SavannaScene({ className }: { className?: string }) {
             <svg viewBox="0 0 56 56" className="h-full w-full">
               {Array.from({ length: 12 }).map((_, i) => {
                 const a = (i * Math.PI) / 6;
+                const r = (n: number) => Math.round(n * 1e4) / 1e4;
                 return (
                   <line
                     key={i}
-                    x1={28 + Math.cos(a) * 18}
-                    y1={28 + Math.sin(a) * 18}
-                    x2={28 + Math.cos(a) * 26}
-                    y2={28 + Math.sin(a) * 26}
+                    x1={r(28 + Math.cos(a) * 18)}
+                    y1={r(28 + Math.sin(a) * 18)}
+                    x2={r(28 + Math.cos(a) * 26)}
+                    y2={r(28 + Math.sin(a) * 26)}
                     stroke="#F4A261"
                     strokeWidth="2.5"
                     strokeLinecap="round"

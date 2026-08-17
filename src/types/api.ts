@@ -21,7 +21,7 @@ export interface FarmerOut {
   farm_country: string;
   farm_state_region: string;
   phone_number: string;
-  email_address: string;
+  email_address: string | null;
   area_of_farmland: number;
   is_verified?: boolean;
   crop_profiles: CropProfile[];
@@ -30,9 +30,10 @@ export interface FarmerOut {
 export interface TokenResponse {
   access_token: string;
   refresh_token: string;
-  token_type: string;
+  token_type?: string;
   expires_in: number;
   session_id: string;
+  /** Not in the backend schema — resolved from JWT claims instead. */
   farmer_id?: number;
 }
 
@@ -48,13 +49,16 @@ export interface SignupRequest {
 }
 
 export interface FarmerOnboardingResponse {
-  id?: number;
-  farmer_id?: number;
-  name?: string;
-  email_address?: string;
-  phone_number?: string;
-  is_verified?: boolean;
-  message?: string;
+  id: number;
+  name: string;
+  email_address: string;
+  phone_number: string;
+  farm_country: string;
+  farm_state_region: string;
+  area_of_farmland: number;
+  is_verified: boolean;
+  otp_verified: boolean;
+  created_at: string;
 }
 
 export interface VerifyRequest {
@@ -88,12 +92,12 @@ export interface ChatMessage {
   sender_type: SenderType;
   content: string;
   created_at: string;
-  /** Present on AI messages that carried analytics from `get_yield_analytics`. */
+  /** Present on live AI messages that carried analytics from `get_yield_analytics`. Not persisted. */
   chart?: ChartPayload | null;
-  /** Present on AI messages that carried a `get_weather` tool result. */
-  weather?: WeatherPayload | null;
   /** Client-side only — message is still being delivered. */
   pending?: boolean;
+  /** Client-side only — marks a history message that originally had a chart (not stored in DB). */
+  chartUnavailable?: boolean;
 }
 
 export interface Conversation {
@@ -126,7 +130,6 @@ export interface ChatResponse {
   conversation_id: string;
   message_id: string;
   chart?: ChartPayload | null;
-  weather?: WeatherPayload | null;
 }
 
 /**

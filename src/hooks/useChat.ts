@@ -76,7 +76,10 @@ export function useChat(initialConversationId?: string | null) {
       state.setLoadingConversation(true);
       try {
         const detail = await getConversation(externalId);
-        state.setMessages(externalId, detail.messages ?? []);
+        const messages = (detail.messages ?? []).map((m) =>
+          m.sender_type === 'ai' ? { ...m, chartUnavailable: true } : m,
+        );
+        state.setMessages(externalId, messages);
         state.upsertConversation(detail as Conversation);
       } catch (err) {
         setError(apiErrorMessage(err, 'Could not open that conversation.'));
@@ -120,9 +123,11 @@ export function useChat(initialConversationId?: string | null) {
     async (externalId: string) => {
       const state = store.getState();
       const snapshot = state.conversations;
+      const conv = snapshot.find((c) => c.external_id === externalId);
+      if (!conv) return;
       state.archiveConversation(externalId); // optimistic
       try {
-        await archiveRequest(externalId);
+        await archiveRequest(conv.id);
       } catch (err) {
         state.setConversations(snapshot); // roll back
         setError(apiErrorMessage(err, 'Could not archive that conversation.'));
@@ -188,7 +193,6 @@ export function useChat(initialConversationId?: string | null) {
           content: response.message,
           created_at: new Date().toISOString(),
           chart: response.chart ?? null,
-          weather: response.weather ?? null,
         };
         store.getState().appendMessage(resolvedId ?? null, aiMessage);
 
