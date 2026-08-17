@@ -1,0 +1,66 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        soil:    { DEFAULT: '#C8522A', light: '#E07A52', dark: '#9E3D1A' },
+        savanna: { DEFAULT: '#2D6A4F', light: '#52A07A', dark: '#1A4A35' },
+        harvest: { DEFAULT: '#F4A261', light: '#F7C08A', dark: '#D4823A' },
+        sky:     { DEFAULT: '#1A3C5E', light: '#2A5C8E', dark: '#0A1C2E' },
+        rain:    { DEFAULT: '#4A90D9', light: '#7AB0E9', dark: '#2A70B9' },
+        earth:   { DEFAULT: '#8B5E3C', light: '#B07E5C', dark: '#6B3E1C' },
+        mist:    { DEFAULT: '#E8F4F0', dark: '#C8D4D0' },
+        sun:     { DEFAULT: '#FFD166' },
+        storm:   { DEFAULT: '#2C3E50' },
+        ink:     { DEFAULT: '#1A1A2E', muted: '#5A5A6E' },
+      },
+      fontFamily: {
+        heading: ['var(--font-heading)', 'Plus Jakarta Sans', 'sans-serif'],
+        body:    ['var(--font-body)', 'Inter', 'sans-serif'],
+        mono:    ['var(--font-mono)', 'Space Grotesk', 'monospace'],
+      },
+      animation: {
+        'float':        'float 3s ease-in-out infinite',
+        'rain-fall':    'rainFall 1.5s linear infinite',
+        'sun-rotate':   'sunRotate 60s linear infinite',
+        'grain-drift':  'grainDrift 4s ease-in-out infinite',
+        'pulse-glow':   'pulseGlow 2s ease-in-out infinite',
+        'crop-sway':    'cropSway 4s ease-in-out infinite',
+        'sun-arc':      'sunArc 60s linear infinite',
+        'dash-flow':    'dashFlow 2s linear infinite',
+        'shimmer':      'shimmer 2.2s ease-in-out infinite',
+        'wave':         'wave 2.4s ease-in-out infinite',
+        'blink':        'blink 3s ease-in-out infinite',
+      },
+      keyframes: {
+        float:      { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        rainFall:   { '0%': { transform: 'translateY(-10px) translateX(0)', opacity: '0' }, '100%': { transform: 'translateY(100vh) translateX(-20px)', opacity: '0.6' } },
+        sunRotate:  { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
+        grainDrift: { '0%,100%': { transform: 'translateY(0) translateX(0)', opacity: '0.4' }, '50%': { transform: 'translateY(-15px) translateX(5px)', opacity: '0.8' } },
+        pulseGlow:  { '0%,100%': { boxShadow: '0 0 0 0 rgba(200,82,42,0.4)' }, '50%': { boxShadow: '0 0 0 8px rgba(200,82,42,0)' } },
+        cropSway:   { '0%,100%': { transform: 'rotate(-1deg)' }, '50%': { transform: 'rotate(1deg)' } },
+        // Landing hero: sun travels a slow arc across the savanna sky.
+        sunArc:     { '0%':   { transform: 'translateX(-6vw) translateY(14vh) scale(0.85)', opacity: '0.55' },
+                      '25%':  { transform: 'translateX(22vw) translateY(-2vh) scale(1)',    opacity: '1' },
+                      '50%':  { transform: 'translateX(50vw) translateY(-8vh) scale(1.05)', opacity: '1' },
+                      '75%':  { transform: 'translateX(78vw) translateY(-2vh) scale(1)',    opacity: '1' },
+                      '100%': { transform: 'translateX(106vw) translateY(14vh) scale(0.85)', opacity: '0.55' } },
+        dashFlow:   { '0%': { strokeDashoffset: '24' }, '100%': { strokeDashoffset: '0' } },
+        shimmer:    { '0%,100%': { opacity: '0.35' }, '50%': { opacity: '0.85' } },
+        wave:       { '0%,100%': { transform: 'rotate(0deg)' }, '20%': { transform: 'rotate(14deg)' }, '40%': { transform: 'rotate(-8deg)' }, '60%': { transform: 'rotate(10deg)' } },
+        blink:      { '0%,100%': { opacity: '0.15' }, '45%,55%': { opacity: '1' } },
+      },
+      backgroundImage: {
+        'savanna-dawn': 'linear-gradient(180deg, #1A3C5E 0%, #2A5C8E 38%, #F4A261 74%, #FFD166 100%)',
+        'harvest-glow': 'linear-gradient(135deg, #F4A261 0%, #FFD166 100%)',
+        'soil-wipe': 'linear-gradient(120deg, #C8522A 0%, #8B5E3C 55%, #2D6A4F 100%)',
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(26,26,46,0.04), 0 8px 24px -12px rgba(26,26,46,0.18)',
+        lift: '0 12px 40px -16px rgba(26,26,46,0.35)',
+      },
+    },
+  },
+  plugins: [],
+};

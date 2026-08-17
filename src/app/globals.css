@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette — mirrors tailwind.config.js so raw CSS and canvas can use it. */
+    --soil: #c8522a;
+    --soil-light: #e07a52;
+    --soil-dark: #9e3d1a;
+    --savanna: #2d6a4f;
+    --savanna-light: #52a07a;
+    --savanna-dark: #1a4a35;
+    --harvest: #f4a261;
+    --sky: #1a3c5e;
+    --rain: #4a90d9;
+    --earth: #8b5e3c;
+    --mist: #e8f4f0;
+    --sun: #ffd166;
+    --storm: #2c3e50;
+    --ink: #1a1a2e;
+
+    /* Set by <WeatherProvider> so any surface can tint with the season. */
+    --weather-accent: var(--savanna);
+    --weather-overlay: transparent;
+  }
+
+  * {
+    border-color: rgb(26 26 46 / 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #fdfaf6;
+    color: var(--ink);
+    font-family: var(--font-body), Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading), 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Visible, on-brand focus ring for keyboard users (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 2px solid var(--soil);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgb(244 162 97 / 0.35);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-black/5 bg-white shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-3
+           font-heading text-sm font-semibold transition-all duration-200
+           disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-soil text-white hover:bg-soil-dark active:scale-[0.98]
+           shadow-[0_6px_20px_-8px_rgba(200,82,42,0.7)];
+  }
+
+  .btn-secondary {
+    @apply btn bg-savanna text-white hover:bg-savanna-dark active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink/15 bg-white/70 text-ink backdrop-blur
+           hover:border-soil/40 hover:bg-white active:scale-[0.98];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-[15px] text-ink
+           placeholder:text-ink-muted/60 transition-colors
+           focus:border-soil focus:outline-none focus:ring-2 focus:ring-soil/20;
+  }
+
+  .label {
+    @apply mb-1.5 block font-heading text-[13px] font-semibold text-ink/75;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/80
+           px-3 py-1.5 text-xs font-medium text-ink/80 backdrop-blur transition-colors
+           hover:border-soil/40 hover:text-soil;
+  }
+
+  /* Skeleton loader — the offline-first fallback while data is in flight. */
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-gradient-to-r from-mist via-white to-mist bg-[length:200%_100%];
+  }
+
+  .section-pad {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hand-tuned grain texture — evokes soil without shipping an image. */
+  .soil-grain {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgb(139 94 60 / 0.10) 0 1px, transparent 1px),
+      radial-gradient(circle at 70% 60%, rgb(200 82 42 / 0.08) 0 1px, transparent 1px);
+    background-size: 22px 22px, 34px 34px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .thin-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background: rgb(26 26 46 / 0.15);
+    border-radius: 999px;
+  }
+  .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+}
+
+/*
+ * Animation principle #3: every animation has a static fallback. Anything the
+ * user can reach without JS is neutralised here at the CSS level; the JS-driven
+ * pieces check `prefersReducedMotion()` themselves.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
